@@ -34,7 +34,9 @@ import com.arenrend.designsystem.icon.TrainingIcons
 import com.arenrend.designsystem.theme.extendedColors
 import com.arenrend.designsystem.theme.spacing
 import com.arenrend.exercises.ExercisesRoute
+import com.arenrend.home.HomeRoute
 import com.arenrend.settings.SettingsRoute
+import com.arenrend.workouts.WorkoutsRoute
 
 @Composable
 fun TrainingApp(
@@ -88,10 +90,21 @@ fun TrainingApp(
                 .padding(innerPadding)
         ) {
             composable<AppRoute.Home> {
-                PlaceholderScreen(title = "Главная (Home)")
+                HomeRoute(
+                    onNavigateToActiveWorkout = { sessionId ->
+                        navController.navigate(AppRoute.ActiveWorkout(sessionId))
+                    },
+                    onNavigateToWorkouts = {
+                        navController.navigate(AppRoute.Workouts)
+                    }
+                )
             }
             composable<AppRoute.Workouts> {
-                PlaceholderScreen(title = "Программы и шаблоны (Workouts)")
+                WorkoutsRoute(
+                    onNavigateToActiveWorkout = { sessionId ->
+                        navController.navigate(AppRoute.ActiveWorkout(sessionId))
+                    }
+                )
             }
             composable<AppRoute.Exercises> {
                 ExercisesRoute()

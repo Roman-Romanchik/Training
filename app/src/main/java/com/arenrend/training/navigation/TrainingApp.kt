@@ -33,6 +33,7 @@ import androidx.navigation.toRoute
 import com.arenrend.designsystem.icon.TrainingIcons
 import com.arenrend.designsystem.theme.extendedColors
 import com.arenrend.designsystem.theme.spacing
+import com.arenrend.settings.SettingsRoute
 
 @Composable
 fun TrainingApp(
@@ -95,7 +96,7 @@ fun TrainingApp(
                 PlaceholderScreen(title = "Справочник упражнений (Exercises)")
             }
             composable<AppRoute.Settings> {
-                PlaceholderScreen(title = "Настройки (Settings)")
+                SettingsRoute()
             }
             composable<AppRoute.ActiveWorkout> { backStackEntry ->
                 val route: AppRoute.ActiveWorkout = backStackEntry.toRoute()

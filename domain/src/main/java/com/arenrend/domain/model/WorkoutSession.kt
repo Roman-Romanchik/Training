@@ -12,6 +12,7 @@ data class WorkoutSession(
     val id: Long = 0L,
     val templateId: Long? = null,
     val name: String,
+    val type: WorkoutType = WorkoutType.STRENGTH,
     val startedAt: Instant,
     val finishedAt: Instant? = null,
     val notes: String = "",

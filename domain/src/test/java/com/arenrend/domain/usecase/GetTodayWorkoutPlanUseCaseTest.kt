@@ -1,12 +1,14 @@
 package com.arenrend.domain.usecase
 
-import com.arenrend.domain.model.Exercise
 import com.arenrend.domain.model.Equipment
+import com.arenrend.domain.model.Exercise
+import com.arenrend.domain.model.ExerciseMetricType
 import com.arenrend.domain.model.MuscleGroup
 import com.arenrend.domain.model.ProgramDay
 import com.arenrend.domain.model.TemplateExercise
 import com.arenrend.domain.model.TrainingProgram
 import com.arenrend.domain.model.WorkoutTemplate
+import com.arenrend.domain.model.WorkoutType
 import com.arenrend.domain.repository.TrainingProgramRepository
 import io.mockk.every
 import io.mockk.mockk
@@ -26,12 +28,20 @@ class GetTodayWorkoutPlanUseCaseTest {
 
     @Test
     fun `returns scheduled workout for second week of 4-week program`() = runTest {
+        val cableEquipment = Equipment(id = 1L, name = "Блок / кроссовер")
         val template = WorkoutTemplate(
             id = 1L,
             name = "День Б: Спина",
+            type = WorkoutType.STRENGTH,
             exercises = listOf(
                 TemplateExercise(
-                    exercise = Exercise(1L, "Тяга верхнего блока", MuscleGroup.BACK, Equipment.CABLE),
+                    exercise = Exercise(
+                        id = 1L,
+                        name = "Тяга верхнего блока",
+                        muscleGroup = MuscleGroup.BACK,
+                        equipment = cableEquipment,
+                        metricType = ExerciseMetricType.WEIGHT_AND_REPS
+                    ),
                     orderIndex = 0
                 )
             )
@@ -55,5 +65,6 @@ class GetTodayWorkoutPlanUseCaseTest {
         val scheduled = result as TodayPlanResult.ScheduledWorkout
         assertEquals(2, scheduled.currentWeek)
         assertEquals("День Б: Спина", scheduled.template.name)
+        assertEquals(WorkoutType.STRENGTH, scheduled.template.type)
     }
 }

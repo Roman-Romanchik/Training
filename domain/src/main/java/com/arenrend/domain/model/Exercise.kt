@@ -4,29 +4,20 @@ data class Exercise(
     val id: Long = 0L,
     val name: String,
     val muscleGroup: MuscleGroup,
-    val equipment: Equipment,
+    val equipment: Equipment? = null,
+    val metricType: ExerciseMetricType = ExerciseMetricType.WEIGHT_AND_REPS,
     val description: String = "",
     val isCustom: Boolean = false
 )
 
-enum class MuscleGroup {
-    CHEST,      // Грудь
-    BACK,       // Спина
-    LEGS,       // Ноги
-    SHOULDERS,  // Плечи
-    BICEPS,     // Бицепс
-    TRICEPS,    // Трицепс
-    CORE,       // Пресс и кор
-    CARDIO,     // Кардио
-    FULL_BODY   // Всё тело
+enum class ExerciseMetricType {
+    WEIGHT_AND_REPS,
+    REPS_ONLY,
+    TIME_ONLY,
+    DISTANCE_ONLY,
+    DISTANCE_AND_TIME
 }
 
-enum class Equipment {
-    BARBELL,    // Штанга
-    DUMBBELLS,  // Гантели
-    MACHINE,    // Тренажёр
-    CABLE,      // Блок / кроссовер
-    BODYWEIGHT, // Свой вес
-    KETTLEBELL, // Гиря
-    OTHER       // Другое
+enum class MuscleGroup {
+    CHEST, BACK, LEGS, SHOULDERS, BICEPS, TRICEPS, CORE, CARDIO, FULL_BODY
 }

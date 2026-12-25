@@ -54,7 +54,8 @@ junitVersion = "1.3.0"               # JUnit-расширения для инс�
 espressoCore = "3.7.0"               # UI-тестирование Android View и системных диалогов
 robolectric = "4.18.1"               # Запуск Android- и Compose-тестов на локальной JVM без эмулятора
 mockk = "1.14.13"                    # Создание моков и заглушек для Kotlin-классов в тестах
-turbine = "1.2.1"                    # Удобное тестирование Kotlin Flow и StateFlow
+turbine = "1.2.1"
+runtime = "1.13.1"                    # Удобное тестирование Kotlin Flow и StateFlow
 
 
 [libraries]
@@ -168,6 +169,7 @@ kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-cor
 robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
 mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+androidx-compose-runtime = { group = "androidx.compose.runtime", name = "runtime", version.ref = "runtime" }
 
 
 [plugins]

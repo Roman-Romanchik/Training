@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.training.feature.workout"
+    namespace = "com.arenrend.training.feature.workout"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

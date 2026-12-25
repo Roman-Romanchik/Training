@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.training.core.designsystem"
+    namespace = "com.arenrend.training.core.designsystem"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -33,6 +33,7 @@ kotlin {
 }
 
 dependencies {
+    implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.core.ktx)
 
     implementation(platform(libs.androidx.compose.bom))

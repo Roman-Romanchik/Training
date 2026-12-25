@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.training.feature.settings"
+    namespace = "com.arenrend.training.feature.settings"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

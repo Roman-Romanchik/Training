@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.training.domain"
+    namespace = "com.arenrend.training.domain"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

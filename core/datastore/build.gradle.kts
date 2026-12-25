@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.training.core.datastore"
+    namespace = "com.arenrend.training.core.datastore"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1

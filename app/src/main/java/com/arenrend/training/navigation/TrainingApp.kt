@@ -33,6 +33,7 @@ import androidx.navigation.toRoute
 import com.arenrend.designsystem.icon.TrainingIcons
 import com.arenrend.designsystem.theme.extendedColors
 import com.arenrend.designsystem.theme.spacing
+import com.arenrend.exercises.ExercisesRoute
 import com.arenrend.settings.SettingsRoute
 
 @Composable
@@ -93,7 +94,7 @@ fun TrainingApp(
                 PlaceholderScreen(title = "Программы и шаблоны (Workouts)")
             }
             composable<AppRoute.Exercises> {
-                PlaceholderScreen(title = "Справочник упражнений (Exercises)")
+                ExercisesRoute()
             }
             composable<AppRoute.Settings> {
                 SettingsRoute()

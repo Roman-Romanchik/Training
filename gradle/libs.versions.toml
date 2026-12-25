@@ -1,0 +1,184 @@
+[versions]
+# ==============================================================================
+# СБОРКА И КОМПИЛЯТОРЫ
+# ==============================================================================
+agp = "9.5.3"                        # Android Gradle Plugin (встроенный Kotlin по умолчанию)
+kotlin = "2.5.0"                     # Язык Kotlin и его плагины (Compose, Serialization)
+ksp = "2.3.16"                       # Kotlin Symbol Processing — быстрая кодогенерация вместо kapt
+detekt = "1.23.8"                    # Статический анализатор кода (линтер)
+
+# ==============================================================================
+# БАЗОВЫЙ ANDROIDX И UI (JETPACK COMPOSE)
+# ==============================================================================
+coreKtx = "1.20.0"                   # Kotlin-расширения для системных API Android
+coreSplashscreen = "1.2.0"           # Современный экран запуска (Splash Screen API)
+activityCompose = "1.13.1"           # Интеграция Jetpack Compose с Activity
+lifecycleRuntimeKtx = "2.11.1"       # Жизненный цикл и безопасный сбор Flow в UI
+lifecycleViewmodelCompose = "2.11.1" # Поддержка ViewModel внутри Compose-функций
+composeBom = "2026.12.00"            # Bill of Materials — единая матрица версий библиотек Compose
+
+# ==============================================================================
+# АРХИТЕКТУРА, DI И НАВИГАЦИЯ
+# ==============================================================================
+hilt = "2.61"                        # Внедрение зависимостей (Dependency Injection)
+hiltExt = "1.4.0"                    # Интеграция Hilt с Compose Navigation и WorkManager
+navigation = "2.10.2"                # Навигация между экранами в Jetpack Compose
+kotlinxSerialization = "1.13.0"      # Типобезопасные маршруты навигации и парсинг JSON
+
+# ==============================================================================
+# ДАННЫЕ, СЕТЬ, ИЗОБРАЖЕНИЯ И ФОНОВЫЕ ЗАДАЧИ
+# ==============================================================================
+room = "2.8.5"                       # Локальная база данных SQLite (ORM)
+datastore = "1.3.0"                  # Асинхронное хранилище настроек (замена SharedPreferences)
+paging = "3.5.3"                     # Постраничная загрузка длинных списков (Paging 3)
+work = "2.12.0"                      # Планировщик гарантированных фоновых задач (WorkManager)
+retrofit = "3.0.0"                   # HTTP-клиент для работы с REST API
+okhttp = "5.5.1"                     # Низкоуровневый сетевой движок и перехватчики (Interceptors)
+coil = "3.7.0"                       # Асинхронная загрузка и кэширование изображений в Compose
+
+# ==============================================================================
+# КОРУТИНЫ, КОЛЛЕКЦИИ И ВРЕМЯ
+# ==============================================================================
+coroutines = "1.11.0"                # Многопоточность и асинхронный код
+kotlinxCollectionsImmutable = "0.5.2"# Неизменяемые списки для защиты Compose от лишних рекомпозиций
+kotlinxDatetime = "0.9.1"            # Современная работа с датами и часовыми поясами
+
+# ==============================================================================
+# ЛОГИРОВАНИЕ, ОТЛАДКА И ТЕСТИРОВАНИЕ
+# ==============================================================================
+timber = "5.0.1"                     # Удобное логирование с авто-тегами
+leakcanary = "2.14"                  # Автоматический поиск утечек памяти в debug-сборке
+chucker = "4.4.0"                    # Инспектор HTTP-запросов прямо на экране телефона
+junit = "4.13.2"                     # Базовый фреймворк для модульных (Unit) тестов
+junitVersion = "1.3.0"               # JUnit-расширения для инструментальных Android-тестов
+espressoCore = "3.7.0"               # UI-тестирование Android View и системных диалогов
+robolectric = "4.18.1"               # Запуск Android- и Compose-тестов на локальной JVM без эмулятора
+mockk = "1.14.13"                    # Создание моков и заглушек для Kotlin-классов в тестах
+turbine = "1.2.1"                    # Удобное тестирование Kotlin Flow и StateFlow
+
+
+[libraries]
+# ------------------------------------------------------------------------------
+# Базовый AndroidX, Lifecycle и Splash Screen
+# Отвечают за интеграцию приложения с ОС, управление жизненным циклом и стартовый экран.
+# ------------------------------------------------------------------------------
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycleRuntimeKtx" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycleRuntimeKtx" }
+androidx-lifecycle-viewmodel-compose = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycleViewmodelCompose" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+
+# ------------------------------------------------------------------------------
+# Jetpack Compose, Material 3, шрифты и Preview
+# Отвечают за декларативный интерфейс, дизайн-систему Material 3, иконки и рендер @Preview в IDE.
+# Версии подтягиваются автоматически через androidx-compose-bom.
+# ------------------------------------------------------------------------------
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-compose-ui-text-google-fonts = { group = "androidx.compose.ui", name = "ui-text-google-fonts" }
+androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-compose-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+
+# ------------------------------------------------------------------------------
+# Внедрение зависимостей (Hilt)
+# Отвечает за граф зависимостей, создание ViewModel и внедрение классов в Worker-ы.
+# ------------------------------------------------------------------------------
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltExt" }
+androidx-hilt-work = { group = "androidx.hilt", name = "hilt-work", version.ref = "hiltExt" }
+androidx-hilt-compiler = { group = "androidx.hilt", name = "hilt-compiler", version.ref = "hiltExt" }
+
+# ------------------------------------------------------------------------------
+# Навигация и сериализация
+# Отвечают за переходы между экранами с передачей типобезопасных объектов и парсинг JSON.
+# ------------------------------------------------------------------------------
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+
+# ------------------------------------------------------------------------------
+# Локальная база данных (Room) и настройки (DataStore)
+# Room хранит структурированные таблицы и отдаёт данные потоками, DataStore — пары ключ-значение.
+# ------------------------------------------------------------------------------
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+androidx-room-paging = { group = "androidx.room", name = "room-paging", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+
+# ------------------------------------------------------------------------------
+# Пагинация (Paging 3) и фоновая работа (WorkManager)
+# Paging подгружает большие списки частями, WorkManager выполняет задачи даже после закрытия приложения.
+# ------------------------------------------------------------------------------
+androidx-paging-runtime = { group = "androidx.paging", name = "paging-runtime", version.ref = "paging" }
+androidx-paging-compose = { group = "androidx.paging", name = "paging-compose", version.ref = "paging" }
+androidx-work-runtime-ktx = { group = "androidx.work", name = "work-runtime-ktx", version.ref = "work" }
+
+# ------------------------------------------------------------------------------
+# Сетевой слой (Retrofit + OkHttp)
+# Отвечают за выполнение HTTP-запросов, авторизацию, логирование трафика и конвертацию JSON.
+# ------------------------------------------------------------------------------
+retrofit-core = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit" }
+retrofit-converter-kotlinx-serialization = { group = "com.squareup.retrofit2", name = "converter-kotlinx-serialization", version.ref = "retrofit" }
+okhttp-bom = { group = "com.squareup.okhttp3", name = "okhttp-bom", version.ref = "okhttp" }
+okhttp-core = { group = "com.squareup.okhttp3", name = "okhttp" }
+okhttp-logging = { group = "com.squareup.okhttp3", name = "logging-interceptor" }
+
+# ------------------------------------------------------------------------------
+# Загрузка изображений (Coil 3)
+# Загружает картинки из сети и памяти в Compose (AsyncImage) с кэшированием на диск и в RAM.
+# ------------------------------------------------------------------------------
+coil-compose = { group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil" }
+coil-network-okhttp = { group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil" }
+
+# ------------------------------------------------------------------------------
+# Утилиты Kotlin (корутины, неизменяемые коллекции, дата/время и логи)
+# Оптимизируют рекомпозицию UI, работу с потоками, календарем и вывод логов в разработку.
+# ------------------------------------------------------------------------------
+kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx-collections-immutable = { group = "org.jetbrains.kotlinx", name = "kotlinx-collections-immutable", version.ref = "kotlinxCollectionsImmutable" }
+kotlinx-datetime = { group = "org.jetbrains.kotlinx", name = "kotlinx-datetime", version.ref = "kotlinxDatetime" }
+timber = { group = "com.jakewharton.timber", name = "timber", version.ref = "timber" }
+
+# ------------------------------------------------------------------------------
+# Инструменты отладки (подключаются только в debug / release раздельно)
+# LeakCanary ловит утечки памяти, Chucker показывает сетевые запросы в шторке телефона.
+# ------------------------------------------------------------------------------
+leakcanary-android = { group = "com.squareup.leakcanary", name = "leakcanary-android", version.ref = "leakcanary" }
+chucker-library = { group = "com.github.chuckerteam.chucker", name = "library", version.ref = "chucker" }
+chucker-library-no-op = { group = "com.github.chuckerteam.chucker", name = "library-no-op", version.ref = "chucker" }
+
+# ------------------------------------------------------------------------------
+# Тестирование (Unit-тесты на JVM и UI-тесты Compose/Room/Hilt)
+# Позволяют проверять бизнес-логику, базу данных, навигацию и интерфейс без ручного кликанья.
+# ------------------------------------------------------------------------------
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+androidx-compose-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-room-testing = { group = "androidx.room", name = "room-testing", version.ref = "room" }
+androidx-navigation-testing = { group = "androidx.navigation", name = "navigation-testing", version.ref = "navigation" }
+hilt-android-testing = { group = "com.google.dagger", name = "hilt-android-testing", version.ref = "hilt" }
+kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
+robolectric = { group = "org.robolectric", name = "robolectric", version.ref = "robolectric" }
+mockk = { group = "io.mockk", name = "mockk", version.ref = "mockk" }
+turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+
+
+[plugins]
+# ------------------------------------------------------------------------------
+# Плагины сборки проекта
+# ------------------------------------------------------------------------------
+android-application = { id = "com.android.application", version.ref = "agp" }             # Сборка основного APK/AAB приложения
+android-library = { id = "com.android.library", version.ref = "agp" }                     # Сборка внутренних модулей проекта
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }   # Компилятор Jetpack Compose
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" } # Генератор сериализаторов для JSON и Navigation
+hilt = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }                    # Генерация фабрик и компонентов Hilt
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }                             # Обработка аннотаций (Room, Hilt)
+room = { id = "androidx.room", version.ref = "room" }                                     # Автоэкспорт схем БД для миграций Room
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }                   # Проверка стиля и качества кода

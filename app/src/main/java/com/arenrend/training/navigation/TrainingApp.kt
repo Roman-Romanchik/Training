@@ -29,7 +29,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.toRoute
 import com.arenrend.designsystem.icon.TrainingIcons
 import com.arenrend.designsystem.theme.extendedColors
 import com.arenrend.designsystem.theme.spacing
@@ -112,9 +111,12 @@ fun TrainingApp(
             composable<AppRoute.Settings> {
                 SettingsRoute()
             }
-            composable<AppRoute.ActiveWorkout> { backStackEntry ->
-                val route: AppRoute.ActiveWorkout = backStackEntry.toRoute()
-                PlaceholderScreen(title = "Активная тренировка #${route.sessionId}")
+            composable<AppRoute.ActiveWorkout> {
+                com.arenrend.activeworkout.ActiveWorkoutRoute(
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    }
+                )
             }
         }
     }

@@ -14,6 +14,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -28,8 +30,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.arenrend.common.util.WorkoutFormatters
 import com.arenrend.designsystem.component.MetricTile
 import com.arenrend.designsystem.component.MuscleGroupBadge
@@ -46,18 +48,15 @@ import com.arenrend.domain.model.WorkoutSession
 import com.arenrend.domain.model.WorkoutTemplate
 import com.arenrend.domain.model.WorkoutType
 import com.arenrend.domain.usecase.TodayPlanResult
-import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
+import kotlinx.datetime.TimeZoneContext
 
 @Composable
 fun HomeRoute(
     onNavigateToActiveWorkout: (Long) -> Unit,
     onNavigateToWorkouts: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(checkNotNull(
-        LocalViewModelStoreOwner.current) {
-                "No ViewModelStoreOwner was provided via LocalViewModelStoreOwner"
-            }, null)
+    viewModel: HomeViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -71,9 +70,11 @@ fun HomeRoute(
         },
         onOpenPlans = onNavigateToWorkouts,
         onSaveBodyWeight = viewModel::onSaveBodyWeight,
+        onDeleteSession = viewModel::onDeleteSession,
         modifier = modifier
     )
 }
+
 
 @Composable
 fun HomeScreen(
@@ -82,9 +83,11 @@ fun HomeScreen(
     onStartFree: () -> Unit,
     onOpenPlans: () -> Unit,
     onSaveBodyWeight: (Double) -> Unit,
+    onDeleteSession: (Long) -> Unit,
     modifier: Modifier = Modifier
 ) {
     var showWeightDialog by remember { mutableStateOf(false) }
+    var sessionToDelete by remember { mutableStateOf<WorkoutSession?>(null) }
     val unitLabel = if (uiState.weightUnit == WeightUnit.KG) "кг" else "lbs"
 
     TrainingScreenScaffold(
@@ -192,11 +195,16 @@ fun HomeScreen(
                     TrainingSectionHeader(title = "Недавние тренировки")
                 }
                 items(uiState.summary.recentSessions, key = { it.id }) { session ->
-                    CompletedSessionCard(session = session, unitLabel = unitLabel)
+                    CompletedSessionCard(
+                        session = session,
+                        unitLabel = unitLabel,
+                        onDeleteClick = { sessionToDelete = session }
+                    )
                 }
             }
         }
 
+        // Диалог записи веса тела
         if (showWeightDialog) {
             var weightInput by remember {
                 mutableStateOf(
@@ -236,8 +244,36 @@ fun HomeScreen(
                 }
             )
         }
+
+        // Диалог подтверждения удаления тренировки
+        sessionToDelete?.let { session ->
+            AlertDialog(
+                onDismissRequest = { sessionToDelete = null },
+                shape = MaterialTheme.shapes.large,
+                title = { Text("Удалить тренировку?") },
+                text = {
+                    Text("Тренировка «${session.name}» и все её подходы будут удалены из истории и статистики.")
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            onDeleteSession(session.id)
+                            sessionToDelete = null
+                        }
+                    ) {
+                        Text("Удалить", color = MaterialTheme.colorScheme.error)
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { sessionToDelete = null }) {
+                        Text("Отмена")
+                    }
+                }
+            )
+        }
     }
 }
+
 
 @Composable
 private fun TodayPlanCard(
@@ -321,15 +357,18 @@ private fun TodayPlanCard(
 @Composable
 private fun CompletedSessionCard(
     session: WorkoutSession,
-    unitLabel: String
+    unitLabel: String,
+    onDeleteClick: () -> Unit
 ) {
     val date = remember(session.startedAt) {
         session.startedAt.toLocalDateTime(TimeZoneContext.System.currentTimeZone()).date
     }
+
     val durationMinutes = remember(session.startedAt, session.finishedAt) {
         val end = session.finishedAt ?: session.startedAt
         ((end - session.startedAt).inWholeMinutes).coerceAtLeast(1)
     }
+
     TrainingCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -347,16 +386,25 @@ private fun CompletedSessionCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 2.dp)
                 )
+                if (session.totalVolume > 0.0) {
+                    Spacer(modifier = Modifier.height(6.dp))
+                    MuscleGroupBadge(
+                        label = "${WorkoutFormatters.formatWeight(session.totalVolume)} $unitLabel",
+                        selected = true
+                    )
+                }
             }
-            if (session.totalVolume > 0.0) {
-                MuscleGroupBadge(
-                    label = "${WorkoutFormatters.formatWeight(session.totalVolume)} $unitLabel",
-                    selected = true
+            IconButton(onClick = onDeleteClick) {
+                Icon(
+                    imageVector = TrainingIcons.Delete,
+                    contentDescription = "Удалить тренировку",
+                    tint = MaterialTheme.colorScheme.error
                 )
             }
         }
     }
 }
+
 // =============================================================================
 // PREVIEW
 // =============================================================================
@@ -381,7 +429,8 @@ private fun HomeScreenPreview() {
             onStartScheduled = {},
             onStartFree = {},
             onOpenPlans = {},
-            onSaveBodyWeight = {}
+            onSaveBodyWeight = {},
+            onDeleteSession = {}
         )
     }
 }

@@ -7,6 +7,7 @@ import com.arenrend.domain.model.BodyMeasurement
 import com.arenrend.domain.model.WeightUnit
 import com.arenrend.domain.repository.BodyMeasurementRepository
 import com.arenrend.domain.repository.SettingsRepository
+import com.arenrend.domain.repository.WorkoutSessionRepository
 import com.arenrend.domain.usecase.GetHomeSummaryUseCase
 import com.arenrend.domain.usecase.GetTodayWorkoutPlanUseCase
 import com.arenrend.domain.usecase.HomeSummary
@@ -38,6 +39,7 @@ class HomeViewModel @Inject constructor(
     getHomeSummaryUseCase: GetHomeSummaryUseCase,
     settingsRepository: SettingsRepository,
     private val measurementRepository: BodyMeasurementRepository,
+    private val sessionRepository: WorkoutSessionRepository, // <-- Добавили
     private val startWorkoutUseCase: StartWorkoutUseCase
 ) : ViewModel() {
 
@@ -80,6 +82,12 @@ class HomeViewModel @Inject constructor(
                     bodyWeight = weightKg
                 )
             )
+        }
+    }
+
+    fun onDeleteSession(sessionId: Long) {
+        viewModelScope.launch {
+            sessionRepository.deleteSession(sessionId)
         }
     }
 }

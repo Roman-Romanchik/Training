@@ -103,4 +103,7 @@ dependencies {
     androidTestImplementation(libs.hilt.android.testing)
     kspAndroidTest(libs.hilt.compiler)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+
+    annotationProcessor(libs.kotlin.metadata.jvm)
+    ksp(libs.kotlin.metadata.jvm)
 }

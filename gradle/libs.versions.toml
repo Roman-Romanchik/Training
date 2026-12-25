@@ -5,6 +5,7 @@
 agp = "9.5.3"                        # Android Gradle Plugin (встроенный Kotlin по умолчанию)
 javaxInject = "1"
 kotlin = "2.5.0"                     # Язык Kotlin и его плагины (Compose, Serialization)
+kotlinMetadataJvm = "2.5.0"
 ksp = "2.3.16"                       # Kotlin Symbol Processing — быстрая кодогенерация вместо kapt
 detekt = "1.23.8"                    # Статический анализатор кода (линтер)
 
@@ -101,6 +102,7 @@ androidx-hilt-compiler = { group = "androidx.hilt", name = "hilt-compiler", vers
 # ------------------------------------------------------------------------------
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
 javax-inject = { module = "javax.inject:javax.inject", version.ref = "javaxInject" }
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlinMetadataJvm" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 
 # ------------------------------------------------------------------------------

@@ -3,6 +3,7 @@
 # СБОРКА И КОМПИЛЯТОРЫ
 # ==============================================================================
 agp = "9.5.3"                        # Android Gradle Plugin (встроенный Kotlin по умолчанию)
+javaxInject = "1"
 kotlin = "2.5.0"                     # Язык Kotlin и его плагины (Compose, Serialization)
 ksp = "2.3.16"                       # Kotlin Symbol Processing — быстрая кодогенерация вместо kapt
 detekt = "1.23.8"                    # Статический анализатор кода (линтер)
@@ -99,6 +100,7 @@ androidx-hilt-compiler = { group = "androidx.hilt", name = "hilt-compiler", vers
 # Отвечают за переходы между экранами с передачей типобезопасных объектов и парсинг JSON.
 # ------------------------------------------------------------------------------
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
+javax-inject = { module = "javax.inject:javax.inject", version.ref = "javaxInject" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
 
 # ------------------------------------------------------------------------------
